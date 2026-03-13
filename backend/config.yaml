@@ -1,0 +1,59 @@
+# 自动电话销售系统配置
+
+server:
+  port: 8080
+  mode: debug  # debug | release
+
+database:
+  host: localhost
+  port: 3306
+  user: root
+  password: your_password
+  database: auto_call
+
+engine:
+  default: volcano  # volcano | aliyun
+
+# 火山引擎配置
+volcano:
+  access_key: "YOUR_ACCESS_KEY"
+  secret_key: "YOUR_SECRET_KEY"
+  region: "cn-beijing"
+  
+  # ASR 配置
+  asr_app_id: "YOUR_ASR_APP_ID"
+  asr_cluster: "volcengine_asr_common"
+  
+  # TTS 配置
+  tts_app_id: "YOUR_TTS_APP_ID"
+  tts_cluster: "volcengine_tts_common"
+  tts_voice: "bv001_streaming"  # 通用女声
+  
+  # 大模型配置 (豆包)
+  llm_endpoint: "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+  llm_model: "doubao-pro-32k"
+  
+  # 外呼配置
+  call_app_id: "YOUR_CALL_APP_ID"
+  call_number: "4001234567"  # 外呼号码
+
+# 阿里云配置
+aliyun:
+  access_key_id: "YOUR_ACCESS_KEY_ID"
+  access_key_secret: "YOUR_ACCESS_KEY_SECRET"
+  region: "cn-shanghai"
+  
+  # ASR 配置
+  asr_app_key: "YOUR_ASR_APP_KEY"
+  
+  # TTS 配置
+  tts_app_key: "YOUR_TTS_APP_KEY"
+  tts_voice: "xiaoyun"  # 女声
+  
+  # 大模型配置 (通义千问)
+  llm_endpoint: "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation"
+  llm_model: "qwen-turbo"
+  
+  # 外呼配置
+  call_instance_id: "YOUR_INSTANCE_ID"
+  call_number: "4001234567"
